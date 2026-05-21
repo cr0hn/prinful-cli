@@ -1,0 +1,45 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "printful-cli"
+version = "1.0.0"
+description = "CLI para gestionar productos de Printful"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "typer>=0.12",
+    "rich>=13",
+    "httpx>=0.27",
+    "playwright>=1.44",
+    "python-dotenv>=1.0",
+    "shellingham>=1.5",
+    "requests>=2.34.2",
+]
+
+[project.scripts]
+printful-cli = "printful_cli.cli:app"
+
+[project.urls]
+Repository = "https://github.com/cr0hn/fuckingnavidad"
+
+[tool.hatch.build.targets.wheel]
+packages = ["printful_cli"]
+# skill.md vive en printful_cli/ y se incluye automáticamente en la wheel
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "pyright>=1.1",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.pyright]
+venvPath = "."
+venv = ".venv"
+pythonVersion = "3.12"
+typeCheckingMode = "basic"
+reportMissingModuleSource = "none"
